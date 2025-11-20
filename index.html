@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CreativeHub Dashboard</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Data and Components -->
+    <script src="data.js"></script>
+    <script src="components.js"></script>
+    <script src="utils.js"></script>
+    <script src="main.js"></script>
+  </head>
+
+  <body>
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="d-flex align-items-center gap-3">
+          <div class="logo-icon">
+            <i class="bi bi-palette"></i>
+          </div>
+          <div>
+            <h6 class="mb-0 fw-semibold">CreativeHub</h6>
+            <small class="text-muted">Dashboard</small>
+          </div>
+        </div>
+        <button class="btn btn-ghost d-md-none" id="closeSidebar">
+          <i class="bi bi-x"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-search">
+        <div class="position-relative">
+          <i class="bi bi-search search-icon"></i>
+          <input
+            type="search"
+            class="form-control search-input"
+            placeholder="Search..." />
+        </div>
+      </div>
+
+      <div class="sidebar-nav">
+        <div class="nav-item active">
+          <button class="nav-link">
+            <i class="bi bi-house"></i>
+            <span>Home</span>
+          </button>
+        </div>
+
+        <div class="nav-item">
+          <button
+            class="nav-link"
+            data-bs-toggle="collapse"
+            data-bs-target="#appsSubmenu">
+            <div class="d-flex align-items-center">
+              <i class="bi bi-grid"></i>
+              <span>Apps</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-primary rounded-pill">2</span>
+              <i class="bi bi-chevron-down"></i>
+            </div>
+          </button>
+          <div class="collapse" id="appsSubmenu">
+            <div class="submenu">
+              <a href="#" class="submenu-link">All Apps</a>
+              <a href="#" class="submenu-link">Recent</a>
+              <a href="#" class="submenu-link">
+                Updates
+                <span class="badge bg-primary rounded-pill ms-auto">2</span>
+              </a>
+              <a href="#" class="submenu-link">Installed</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button
+            class="nav-link"
+            data-bs-toggle="collapse"
+            data-bs-target="#filesSubmenu">
+            <div class="d-flex align-items-center">
+              <i class="bi bi-file-text"></i>
+              <span>Files</span>
+            </div>
+            <i class="bi bi-chevron-down"></i>
+          </button>
+          <div class="collapse" id="filesSubmenu">
+            <div class="submenu">
+              <a href="#" class="submenu-link">Recent</a>
+              <a href="#" class="submenu-link">
+                Shared with me
+                <span class="badge bg-primary rounded-pill ms-auto">3</span>
+              </a>
+              <a href="#" class="submenu-link">Favorites</a>
+              <a href="#" class="submenu-link">Trash</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button
+            class="nav-link"
+            data-bs-toggle="collapse"
+            data-bs-target="#projectsSubmenu">
+            <div class="d-flex align-items-center">
+              <i class="bi bi-layers"></i>
+              <span>Projects</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-primary rounded-pill">4</span>
+              <i class="bi bi-chevron-down"></i>
+            </div>
+          </button>
+          <div class="collapse" id="projectsSubmenu">
+            <div class="submenu">
+              <a href="#" class="submenu-link">
+                Active Projects
+                <span class="badge bg-primary rounded-pill ms-auto">4</span>
+              </a>
+              <a href="#" class="submenu-link">Archived</a>
+              <a href="#" class="submenu-link">Templates</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button
+            class="nav-link"
+            data-bs-toggle="collapse"
+            data-bs-target="#learnSubmenu">
+            <div class="d-flex align-items-center">
+              <i class="bi bi-book"></i>
+              <span>Learn</span>
+            </div>
+            <i class="bi bi-chevron-down"></i>
+          </button>
+          <div class="collapse" id="learnSubmenu">
+            <div class="submenu">
+              <a href="#" class="submenu-link">Tutorials</a>
+              <a href="#" class="submenu-link">Courses</a>
+              <a href="#" class="submenu-link">Webinars</a>
+              <a href="#" class="submenu-link">Resources</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button
+            class="nav-link"
+            data-bs-toggle="collapse"
+            data-bs-target="#communitySubmenu">
+            <div class="d-flex align-items-center">
+              <i class="bi bi-people"></i>
+              <span>Community</span>
+            </div>
+            <i class="bi bi-chevron-down"></i>
+          </button>
+          <div class="collapse" id="communitySubmenu">
+            <div class="submenu">
+              <a href="#" class="submenu-link">Explore</a>
+              <a href="#" class="submenu-link">Following</a>
+              <a href="#" class="submenu-link">Challenges</a>
+              <a href="#" class="submenu-link">Events</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button
+            class="nav-link"
+            data-bs-toggle="collapse"
+            data-bs-target="#resourcesSubmenu">
+            <div class="d-flex align-items-center">
+              <i class="bi bi-bookmark"></i>
+              <span>Resources</span>
+            </div>
+            <i class="bi bi-chevron-down"></i>
+          </button>
+          <div class="collapse" id="resourcesSubmenu">
+            <div class="submenu">
+              <a href="#" class="submenu-link">Stock Photos</a>
+              <a href="#" class="submenu-link">Fonts</a>
+              <a href="#" class="submenu-link">Icons</a>
+              <a href="#" class="submenu-link">Templates</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="nav-link">
+          <i class="bi bi-gear"></i>
+          <span>Settings</span>
+        </button>
+        <button class="nav-link">
+          <div class="d-flex align-items-center">
+            <div class="avatar me-3">
+              <img
+                src="https://randomuser.me/api/portraits/men/62.jpg"
+                alt="User"
+                class="rounded-circle" />
+            </div>
+            <span>John Doe</span>
+          </div>
+          <span class="badge bg-outline">Pro</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+      <!-- Header -->
+      <header class="main-header">
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn btn-ghost d-md-none" id="openSidebar">
+            <i class="bi bi-list"></i>
+          </button>
+          <button class="btn btn-ghost d-none d-md-flex" id="toggleSidebar">
+            <i class="bi bi-layout-sidebar"></i>
+          </button>
+          <a href="/" class="navbar-brand creativehub-logo mb-0">
+            <h1 class="h3 fw-bold mb-0">Creative<span>Hub</span></h1>
+          </a>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <div class="position-relative me-2 d-none d-md-block">
+            <i class="bi bi-search search-icon"></i>
+            <input
+              type="search"
+              class="form-control search-input"
+              placeholder="Search..."
+              style="width: 180px" />
+          </div>
+          <button
+            class="btn btn-ghost"
+            data-bs-toggle="tooltip"
+            title="Cloud Storage">
+            <i class="bi bi-cloud"></i>
+          </button>
+          <button
+            class="btn btn-ghost"
+            data-bs-toggle="tooltip"
+            title="Messages">
+            <i class="bi bi-chat"></i>
+          </button>
+          <button
+            class="btn btn-ghost position-relative"
+            data-bs-toggle="tooltip"
+            title="Notifications">
+            <i class="bi bi-bell"></i>
+            <span class="notification-badge">5</span>
+          </button>
+          <div class="avatar">
+            <img
+              src="https://randomuser.me/api/portraits/men/62.jpg"
+              alt="User"
+              class="rounded-circle border border-primary border-2" />
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="content-area">
+        <!-- Tabs Navigation -->
+        <div
+          class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-4 mb-4">
+          <ul class="nav nav-pills custom-tabs" id="mainTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active"
+                id="home-tab"
+                data-bs-toggle="pill"
+                data-bs-target="#home"
+                type="button"
+                role="tab">
+                <i class="bi bi-house me-1"></i> Home
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="apps-tab"
+                data-bs-toggle="pill"
+                data-bs-target="#apps"
+                type="button"
+                role="tab">
+                <i class="bi bi-grid me-1"></i> Apps
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="files-tab"
+                data-bs-toggle="pill"
+                data-bs-target="#files"
+                type="button"
+                role="tab">
+                <i class="bi bi-file-earmark me-1"></i> Files
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="projects-tab"
+                data-bs-toggle="pill"
+                data-bs-target="#projects"
+                type="button"
+                role="tab">
+                <i class="bi bi-kanban me-1"></i> Projects
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="learn-tab"
+                data-bs-toggle="pill"
+                data-bs-target="#learn"
+                type="button"
+                role="tab">
+                <i class="bi bi-mortarboard me-1"></i> Learn
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="community-tab"
+                data-bs-toggle="pill"
+                data-bs-target="#community"
+                type="button"
+                role="tab">
+                <i class="bi bi-people me-1"></i> Community
+              </button>
+            </li>
+          </ul>
+
+          <div class="d-none d-md-flex gap-2">
+            <button class="btn btn-outline-primary">
+              <i class="bi bi-download me-2"></i>Install App
+            </button>
+            <button class="btn btn-primary">
+              <i class="bi bi-plus-lg me-1"></i>New Project
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="mainTabsContent">
+          <!-- Home Tab -->
+          <div class="tab-pane fade show active" id="home" role="tabpanel">
+            <!-- Hero Section -->
+            <section class="hero-section mb-5">
+              <div class="hero-card">
+                <div class="hero-content">
+                  <span
+                    class="badge bg-white bg-opacity-20 text-white mb-3">Premium</span>
+                  <h2 class="display-5 fw-bold text-white mb-3">
+                    Welcome to CreativeHub Dashboard
+                  </h2>
+                  <p class="text-white-50 mb-4">
+                    Unleash your creativity with our comprehensive suite of
+                    professional design tools and resources.
+                  </p>
+                  <div class="d-flex flex-wrap gap-3">
+                    <button class="btn btn-light">Explore Plans</button>
+                    <button class="btn btn-outline-light">Take a Tour</button>
+                  </div>
+                </div>
+                <div class="hero-animation d-none d-lg-block">
+                  <div class="rotating-circles">
+                    <div class="circle circle-1"></div>
+                    <div class="circle circle-2"></div>
+                    <div class="circle circle-3"></div>
+                    <div class="circle circle-4"></div>
+                    <div class="circle circle-5"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Recent Apps -->
+            <section class="mb-5">
+              <div
+                class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="h3 fw-semibold">Recent Apps</h2>
+                <button class="btn btn-ghost">View All</button>
+              </div>
+              <div class="row g-3" id="recentApps">
+                <!-- Apps will be populated by JavaScript -->
+              </div>
+            </section>
+
+            <!-- Recent Files and Projects -->
+            <div class="row g-4 mb-5">
+              <div class="col-md-6">
+                <section>
+                  <div
+                    class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="h3 fw-semibold">Recent Files</h2>
+                    <button class="btn btn-ghost">View All</button>
+                  </div>
+                  <div class="card custom-card">
+                    <div class="list-group list-group-flush" id="recentFiles">
+                      <!-- Files will be populated by JavaScript -->
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <div class="col-md-6">
+                <section>
+                  <div
+                    class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="h3 fw-semibold">Active Projects</h2>
+                    <button class="btn btn-ghost">View All</button>
+                  </div>
+                  <div class="card custom-card">
+                    <div
+                      class="list-group list-group-flush"
+                      id="activeProjects">
+                      <!-- Projects will be populated by JavaScript -->
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+
+            <!-- Community Highlights -->
+            <section class="mb-5">
+              <div
+                class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="h3 fw-semibold">Community Highlights</h2>
+                <button class="btn btn-ghost">Explore</button>
+              </div>
+              <div class="row g-3" id="homeCommunityPosts">
+                <!-- Community posts will be populated by JavaScript -->
+              </div>
+            </section>
+          </div>
+
+          <!-- Apps Tab -->
+          <div class="tab-pane fade" id="apps" role="tabpanel">
+            <!-- Apps Hero -->
+            <section class="mb-5">
+              <div class="hero-card apps-hero">
+                <div class="hero-content">
+                  <h2 class="display-5 fw-bold text-white mb-3">
+                    Creative Apps Collection
+                  </h2>
+                  <p class="text-white-50 mb-4">
+                    Discover our full suite of professional design and creative
+                    applications.
+                  </p>
+                  <button class="btn btn-light">
+                    <i class="bi bi-download me-2"></i>Install Desktop App
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Apps Filters -->
+            <div class="d-flex flex-wrap gap-3 mb-4" id="appFilters">
+              <button
+                class="btn btn-outline-secondary active"
+                data-category="all">
+                All Categories
+              </button>
+              <button
+                class="btn btn-outline-secondary"
+                data-category="creative">
+                Creative
+              </button>
+              <button class="btn btn-outline-secondary" data-category="video">
+                Video
+              </button>
+              <button class="btn btn-outline-secondary" data-category="web">
+                Web
+              </button>
+              <button class="btn btn-outline-secondary" data-category="3d">
+                3D
+              </button>
+              <div class="ms-auto">
+                <div class="position-relative">
+                  <i class="bi bi-search search-icon"></i>
+                  <input
+                    type="search"
+                    class="form-control search-input"
+                    placeholder="Search apps..."
+                    style="width: 200px" />
+                </div>
+              </div>
+            </div>
+
+            <!-- New Releases -->
+            <section class="mb-5">
+              <h2 class="h3 fw-semibold mb-4">New Releases</h2>
+              <div class="row g-3" id="newApps">
+                <!-- New apps will be populated by JavaScript -->
+              </div>
+            </section>
+
+            <!-- All Apps -->
+            <section class="mb-5">
+              <h2 class="h3 fw-semibold mb-4">All Apps</h2>
+              <div class="row g-3" id="allApps">
+                <!-- All apps will be populated by JavaScript -->
+              </div>
+            </section>
+          </div>
+
+          <!-- Files Tab -->
+          <div class="tab-pane fade" id="files" role="tabpanel">
+            <!-- Files Hero -->
+            <section class="mb-5">
+              <div class="hero-card files-hero">
+                <div class="hero-content">
+                  <h2 class="display-5 fw-bold text-white mb-3">
+                    Your Creative Files
+                  </h2>
+                  <p class="text-white-50 mb-4">
+                    Access, manage, and share all your design files in one
+                    place.
+                  </p>
+                  <div class="d-flex flex-wrap gap-3">
+                    <button class="btn btn-light bg-opacity-20 backdrop-blur">
+                      <i class="bi bi-cloud me-2"></i>Cloud Storage
+                    </button>
+                    <button class="btn btn-light">
+                      <i class="bi bi-plus me-2"></i>Upload Files
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Files Filters -->
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <button class="btn btn-outline-secondary active">
+                <i class="bi bi-file-text me-2"></i>All Files
+              </button>
+              <button class="btn btn-outline-secondary">
+                <i class="bi bi-clock me-2"></i>Recent
+              </button>
+              <button class="btn btn-outline-secondary">
+                <i class="bi bi-people me-2"></i>Shared
+              </button>
+              <button class="btn btn-outline-secondary">
+                <i class="bi bi-star me-2"></i>Favorites
+              </button>
+              <button class="btn btn-outline-secondary">
+                <i class="bi bi-trash me-2"></i>Trash
+              </button>
+              <div class="ms-auto">
+                <div class="position-relative">
+                  <i class="bi bi-search search-icon"></i>
+                  <input
+                    type="search"
+                    class="form-control search-input"
+                    placeholder="Search files..."
+                    style="width: 200px" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Files List -->
+            <section>
+              <div
+                class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="h3 fw-semibold">All Files</h2>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-funnel me-2"></i>Filter
+                  </button>
+                  <button class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-arrow-up-down me-2"></i>Sort
+                  </button>
+                </div>
+              </div>
+
+              <div class="card custom-card">
+                <div class="table-responsive">
+                  <table class="table table-hover mb-0" id="filesTable">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Name</th>
+                        <th>App</th>
+                        <th>Size</th>
+                        <th>Modified</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- Files will be populated by JavaScript -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Projects Tab -->
+          <div class="tab-pane fade" id="projects" role="tabpanel">
+            <!-- Projects Hero -->
+            <section class="mb-5">
+              <div class="hero-card projects-hero">
+                <div class="hero-content">
+                  <h2 class="display-5 fw-bold text-white mb-3">
+                    Project Management
+                  </h2>
+                  <p class="text-white-50 mb-4">
+                    Organize your creative work into projects and collaborate
+                    with your team.
+                  </p>
+                  <button class="btn btn-light">
+                    <i class="bi bi-plus me-2"></i>New Project
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Projects Filters -->
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <button class="btn btn-outline-secondary active">
+                <i class="bi bi-layers me-2"></i>All Projects
+              </button>
+              <button class="btn btn-outline-secondary">
+                <i class="bi bi-clock me-2"></i>Recent
+              </button>
+              <button class="btn btn-outline-secondary">
+                <i class="bi bi-people me-2"></i>Shared
+              </button>
+              <button class="btn btn-outline-secondary">
+                <i class="bi bi-archive me-2"></i>Archived
+              </button>
+              <div class="ms-auto">
+                <div class="position-relative">
+                  <i class="bi bi-search search-icon"></i>
+                  <input
+                    type="search"
+                    class="form-control search-input"
+                    placeholder="Search projects..."
+                    style="width: 200px" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Projects -->
+            <section class="mb-5">
+              <h2 class="h3 fw-semibold mb-4">Active Projects</h2>
+              <div class="row g-3" id="projectsGrid">
+                <!-- Projects will be populated by JavaScript -->
+              </div>
+            </section>
+
+            <!-- Project Templates -->
+            <section class="mb-5">
+              <h2 class="h3 fw-semibold mb-4">Project Templates</h2>
+              <div class="row g-3" id="projectTemplates">
+                <!-- Templates will be populated by JavaScript -->
+              </div>
+            </section>
+          </div>
+
+          <!-- Learn Tab -->
+          <div class="tab-pane fade" id="learn" role="tabpanel">
+            <!-- Learn Hero -->
+            <section class="mb-5">
+              <div class="hero-card learn-hero">
+                <div class="hero-content">
+                  <h2 class="display-5 fw-bold text-white mb-3">
+                    Learn & Grow
+                  </h2>
+                  <p class="text-white-50 mb-4">
+                    Expand your creative skills with tutorials, courses, and
+                    resources.
+                  </p>
+                  <button class="btn btn-light">
+                    <i class="bi bi-crown me-2"></i>Upgrade to Pro
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Learn Filters -->
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <button class="btn btn-outline-secondary active">
+                <i class="bi bi-play me-2"></i>All Tutorials
+              </button>
+              <button class="btn btn-outline-secondary">
+                <i class="bi bi-book me-2"></i>Courses
+              </button>
+              <button class="btn btn-outline-secondary">
+                <i class="bi bi-lightbulb me-2"></i>Tips & Tricks
+              </button>
+              <button class="btn btn-outline-secondary">
+                <i class="bi bi-trending-up me-2"></i>Trending
+              </button>
+              <button class="btn btn-outline-secondary">
+                <i class="bi bi-bookmark me-2"></i>Saved
+              </button>
+              <div class="ms-auto">
+                <div class="position-relative">
+                  <i class="bi bi-search search-icon"></i>
+                  <input
+                    type="search"
+                    class="form-control search-input"
+                    placeholder="Search tutorials..."
+                    style="width: 200px" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Featured Tutorials -->
+            <section class="mb-5">
+              <h2 class="h3 fw-semibold mb-4">Featured Tutorials</h2>
+              <div class="row g-4" id="featuredTutorials">
+                <!-- Tutorials will be populated by JavaScript -->
+              </div>
+            </section>
+
+            <!-- Learning Paths -->
+            <section class="mb-5">
+              <h2 class="h3 fw-semibold mb-4">Learning Paths</h2>
+              <div class="row g-3" id="learningPaths">
+                <!-- Learning paths will be populated by JavaScript -->
+              </div>
+            </section>
+          </div>
+
+          <!-- Community Tab -->
+          <div class="tab-pane fade" id="community" role="tabpanel">
+            <!-- Community Hero -->
+            <section class="mb-5">
+              <div
+                class="hero-card"
+                style="
+                  background-image: linear-gradient(
+                      rgba(0, 0, 0, 0.6),
+                      rgba(0, 0, 0, 0.6)
+                    ),
+                    url('https://picsum.photos/id/225/1200/400');
+                ">
+                <div class="hero-content">
+                  <h2 class="display-5 fw-bold text-white mb-3">
+                    Creative Community
+                  </h2>
+                  <p class="text-white-50 mb-4">
+                    Connect with other creators, share your work, and get
+                    inspired.
+                  </p>
+                  <button class="btn btn-light">
+                    <i class="bi bi-plus-circle me-2"></i>Create Post
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Community Filters -->
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <button class="btn btn-outline-secondary active">
+                <i class="bi bi-globe me-2"></i>Explore
+              </button>
+              <button class="btn btn-outline-secondary">
+                <i class="bi bi-people me-2"></i>Following
+              </button>
+              <button class="btn btn-outline-secondary">
+                <i class="bi bi-trophy me-2"></i>Challenges
+              </button>
+              <button class="btn btn-outline-secondary">
+                <i class="bi bi-calendar-event me-2"></i>Events
+              </button>
+              <div class="ms-auto">
+                <div class="position-relative">
+                  <i class="bi bi-search search-icon"></i>
+                  <input
+                    type="search"
+                    class="form-control search-input"
+                    placeholder="Search community..."
+                    style="width: 200px" />
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-4">
+              <!-- Community Posts Column -->
+              <div class="col-lg-9">
+                <!-- Featured Posts -->
+                <section class="mb-5">
+                  <h2 class="h3 fw-semibold mb-4">Featured Posts</h2>
+                  <div class="row g-4" id="communityPosts">
+                    <!-- Community posts will be populated by JavaScript -->
+                  </div>
+                </section>
+              </div>
+
+              <!-- Sidebar Column -->
+              <div class="col-lg-3">
+                <!-- Trending Topics -->
+                <section class="mb-4">
+                  <div
+                    class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="h5 fw-semibold">Trending Topics</h3>
+                  </div>
+                  <div class="card custom-card">
+                    <div
+                      class="list-group list-group-flush"
+                      id="trendingTopics">
+                      <!-- Trending topics will be populated by JavaScript -->
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Community Stats -->
+                <section class="mb-4">
+                  <div class="card custom-card">
+                    <div class="card-body">
+                      <h3 class="h5 fw-semibold mb-3">Community Stats</h3>
+                      <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Members</span>
+                        <span class="fw-medium">24,582</span>
+                      </div>
+                      <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Posts Today</span>
+                        <span class="fw-medium">342</span>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <span class="text-muted">Active Now</span>
+                        <span class="fw-medium">1,245</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto py-3 bg-white border-top shadow-sm">
+      <div
+        class="container d-flex flex-column flex-md-row justify-content-center align-items-center gap-2">
+        <div>
+          <span class="fw-semibold">© 2025 CreativeHub . </span>
+        </div>
+        <div>
+          <span class="text-muted">Developed by </span>
+          <a href="https://rivertheme.com"
+            class="text-primary fw-semibold text-decoration-none"
+            target="_blank" rel="noopener">RiverTheme</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
